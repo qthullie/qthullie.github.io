@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Portfolio</title>
+    <script>
+      // GitHub Pages has no rewrite rules, so a direct hit on
+      // /projects/fingertune lands here. Encode the path into the query
+      // string and bounce to index.html, which decodes it back before React
+      // Router ever runs. (rafgraph/spa-github-pages)
+      //
+      // pathSegmentsToKeep: 0 for a user site or custom domain,
+      //                     1 for a project site served from /<repo>/.
+      var pathSegmentsToKeep = 0
+
+      var l = window.location
+      l.replace(
+        l.protocol +
+          '//' +
+          l.hostname +
+          (l.port ? ':' + l.port : '') +
+          l.pathname
+            .split('/')
+            .slice(0, 1 + pathSegmentsToKeep)
+            .join('/') +
+          '/?/' +
+          l.pathname
+            .slice(1)
+            .split('/')
+            .slice(pathSegmentsToKeep)
+            .join('/')
+            .replace(/&/g, '~and~') +
+          (l.search ? '&' + l.search.slice(1) : '') +
+          l.hash
+      )
+    </script>
+  </head>
+  <body></body>
+</html>

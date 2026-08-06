@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#fbfbfd" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Quentin Thulliez — AI engineer. Real-time multimodal video and on-device computer vision, running live in the browser."
+    />
+
+    <!-- Link previews. Absolute URLs only: a crawler resolves these against
+         nothing, so a relative path silently yields no card at all. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://qthullie.github.io/" />
+    <meta property="og:title" content="Quentin Thulliez — AI Engineer" />
+    <meta
+      property="og:description"
+      content="Real-time multimodal video and on-device computer vision, running live in the browser."
+    />
+    <!-- 1200x630 is what every scraper crops to; supplying the dimensions lets
+         them reserve the space before the image arrives, so the card does not
+         reflow. `og:image:alt` is what a screen reader announces in a feed. -->
+    <meta property="og:image" content="https://qthullie.github.io/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Spatial mode running: floating windows on a desktop, a tracked hand skeleton drawn over them, and a live throughput readout."
+    />
+
+    <!-- Apple-grade typography: Inter var, falls back to SF Pro on Apple devices -->
+    <link rel="preconnect" href="https://rsms.me/" crossorigin />
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+
+    <title>Quentin Thulliez — AI Engineer</title>
+
+    <script>
+      // Decodes the path that public/404.html stashed in the query string on
+      // GitHub Pages, before React Router reads the URL. No-op on hosts that
+      // rewrite properly (see public/_redirects).
+      ;(function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&')
+            })
+            .join('?')
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash)
+        }
+      })(window.location)
+    </script>
+    <script type="module" crossorigin src="/assets/index-BMEd1hmg.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Z3j2OlIU.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
