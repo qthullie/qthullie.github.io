@@ -1,0 +1,39 @@
+{
+  "user": "qthullie",
+  "name": "Quentin Thulliez",
+  "email": "quentinthulliez.dev@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/quentin-thulliez-533212268",
+  "intro": {
+    "en": "Quentin Thulliez, AI engineer: vision-language models, retrieval, local inference.",
+    "fr": "Quentin Thulliez, ingénieur IA : modèles vision-langage, recherche documentaire (RAG), inférence locale."
+  },
+  "hide": ["ongli-privacy"],
+  "projects": {
+    "whenframe": {
+      "en": "find a moment in your own videos by describing it. Runs on your CPU, nothing leaves the machine.",
+      "fr": "retrouver un moment dans ses vidéos en le décrivant. Tourne sur le CPU, rien ne sort de la machine."
+    },
+    "fingertune": {
+      "en": "a rhythm game played by pinching your fingers, with webcam hand tracking in the browser.",
+      "fr": "un jeu de rythme qui se joue en pinçant les doigts, avec suivi de la main par webcam dans le navigateur."
+    },
+    "Llamathon": {
+      "en": "benchmark any OpenAI-compatible LLM server (Ollama, vLLM, llama.cpp) with one command.",
+      "fr": "mesurer les performances de n'importe quel serveur LLM compatible OpenAI (Ollama, vLLM, llama.cpp) en une commande.",
+      "links": [{ "label": "PyPI", "url": "https://pypi.org/project/llamathon/" }]
+    },
+    "vaillant-rag": {
+      "en": "retrieval-augmented generation over local documents: hybrid search, FAISS, re-ranking, FastAPI.",
+      "fr": "génération augmentée par recherche (RAG) sur des documents locaux : recherche hybride, FAISS, re-ranking, FastAPI."
+    }
+  },
+  "extra": [
+    {
+      "name": "Kilomètre Zéro",
+      "url": "https://www.kilometre-zero-jeu.fr/",
+      "created": "2026-08-04",
+      "en": "a screen-free observation card game for car journeys.",
+      "fr": "un jeu de cartes d'observation sans écran pour les trajets en voiture."
+    }
+  ]
+}

@@ -1,39 +1,24 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Portfolio</title>
-    <script>
-      // GitHub Pages has no rewrite rules, so a direct hit on
-      // /projects/fingertune lands here. Encode the path into the query
-      // string and bounce to index.html, which decodes it back before React
-      // Router ever runs. (rafgraph/spa-github-pages)
-      //
-      // pathSegmentsToKeep: 0 for a user site or custom domain,
-      //                     1 for a project site served from /<repo>/.
-      var pathSegmentsToKeep = 0
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+   <meta name="description" content="Not found.">
+   <title>Not Found</title>
+</head>
+<body>
+<h1>Not Found</h1>
 
-      var l = window.location
-      l.replace(
-        l.protocol +
-          '//' +
-          l.hostname +
-          (l.port ? ':' + l.port : '') +
-          l.pathname
-            .split('/')
-            .slice(0, 1 + pathSegmentsToKeep)
-            .join('/') +
-          '/?/' +
-          l.pathname
-            .slice(1)
-            .split('/')
-            .slice(pathSegmentsToKeep)
-            .join('/')
-            .replace(/&/g, '~and~') +
-          (l.search ? '&' + l.search.slice(1) : '') +
-          l.hash
-      )
-    </script>
-  </head>
-  <body></body>
+<p>
+This page does not exist. <a href="/">Home page</a>.
+</p>
+
+<p lang="fr">
+Cette page n'existe pas. <a href="/fr/">Accueil</a>.
+</p>
+
+<hr>
+Quentin Thulliez - <a href="/">https://qthullie.github.io/</a>
+</body>
 </html>

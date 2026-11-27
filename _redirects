@@ -1,4 +1,0 @@
-# Netlify / Cloudflare Pages: hand every path to the SPA instead of 404ing.
-# Without this, /projects/fingertune only works via client-side navigation —
-# a refresh or a shared link dies.
-/*    /index.html   200
