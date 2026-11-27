@@ -4,7 +4,7 @@
    <meta charset="utf-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
-   <meta name="description" content="Retrieval-augmented generation over local documents: hybrid search, FAISS, re-ranking, FastAPI.">
+   <meta name="description" content="Retrieval-augmented generation over your local documents, with any OpenAI-compatible LLM. Fully offline with a local model.">
    <title>vaillant-rag</title>
 </head>
 <body>
@@ -15,8 +15,16 @@
 <h1>vaillant-rag</h1>
 
 <p>
-Retrieval-augmented generation over local documents: hybrid search, FAISS, re-ranking, FastAPI.
+Point vaillant-rag at a folder of documents, build a local index and ask questions answered strictly from their content. It is a small, readable pipeline that works with any endpoint speaking the OpenAI chat API: Ollama, LM Studio, vLLM, llama.cpp, OpenAI, Mistral. It is named after Vaillant, the pigeon that carried the last message out of Fort Vaux at Verdun in 1916.
 </p>
+
+<h2>Features</h2>
+<ul>
+<li>Reads PDF, Word, Excel, Markdown, HTML and plain text.
+<li>Hybrid search: dense embeddings and BM25 fused with reciprocal rank fusion, optional cross-encoder re-ranking.
+<li>FAISS backend for large collections; incremental sync re-embeds only the documents that changed.
+<li>Streaming answers in the command line and over a FastAPI web service.
+</ul>
 
 <h2>Links</h2>
 <ul>

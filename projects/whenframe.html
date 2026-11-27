@@ -4,7 +4,7 @@
    <meta charset="utf-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
-   <meta name="description" content="Find a moment in your own videos by describing it. Runs on your CPU, nothing leaves the machine.">
+   <meta name="description" content="Find a moment in your own videos by describing it, or write a story and get the film. Runs on your CPU, nothing leaves the machine.">
    <title>whenframe</title>
 </head>
 <body>
@@ -15,8 +15,16 @@
 <h1>whenframe</h1>
 
 <p>
-Find a moment in your own videos by describing it. Runs on your CPU, nothing leaves the machine.
+whenframe indexes your videos and photos, then finds the file and the exact seconds that match a sentence. Its search model combines two image encoders, Google's SigLIP 2 and Meta's Perception Encoder, and runs on an ordinary CPU: no GPU, nothing sent anywhere. From a few sentences it can cut a film, one shot per sentence, each at the right second.
 </p>
+
+<h2>Features</h2>
+<ul>
+<li>Finds the right video among 979 in its first five answers 51.1 % of the time (DiDeMo), twice the score of a model trained on that benchmark and run on a GPU.
+<li>Search in English or French; French is translated on your computer.
+<li>Command line: index a folder, search, cut a film from a story, or a supercut of every matching moment.
+<li>Every result is published with its protocol, written before each test.
+</ul>
 
 <h2>Links</h2>
 <ul>

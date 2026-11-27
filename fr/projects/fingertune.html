@@ -4,7 +4,7 @@
    <meta charset="utf-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
-   <meta name="description" content="Un jeu de rythme qui se joue en pinçant les doigts, avec suivi de la main par webcam dans le navigateur.">
+   <meta name="description" content="Un jeu de rythme qui se joue en pinçant les doigts devant la webcam. Le suivi de la main tourne dans le navigateur, rien à installer.">
    <title>fingertune</title>
 </head>
 <body>
@@ -15,8 +15,16 @@
 <h1>fingertune</h1>
 
 <p>
-Un jeu de rythme qui se joue en pinçant les doigts, avec suivi de la main par webcam dans le navigateur.
+Reconnaître une main est facile aujourd'hui ; reconnaître quand un geste a eu lieu, à 60 millisecondes près, avec une webcam grand public, ne l'est pas. fingertune est construit autour de ce problème : MediaPipe Hand Landmarker alimente une chaîne qui lisse les points de la main, détecte le pincement et le date assez précisément pour le juger sur un temps musical. Le jeu de rythme est le banc d'essai qui rend chaque erreur audible.
 </p>
+
+<h2>Fonctionnalités</h2>
+<ul>
+<li>Tourne sur l'appareil : WebAssembly et GPU dans l'onglet, aucune image ni aucun point ne quitte la machine.
+<li>Filtre One-Euro : un curseur qui ne tremble pas à l'arrêt et ne traîne pas en mouvement.
+<li>Machine à états avec hystérésis et temps de garde : un pincement vaut un clic, sans faux déclenchement.
+<li>Jusqu'à deux mains ; cercles et sliders notés Perfect, Good ou Miss, avec un classement en ligne.
+</ul>
 
 <h2>Liens</h2>
 <ul>

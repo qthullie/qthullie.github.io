@@ -4,7 +4,7 @@
    <meta charset="utf-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
-   <meta name="description" content="A rhythm game played by pinching your fingers, with webcam hand tracking in the browser.">
+   <meta name="description" content="A rhythm game played by pinching your fingers in front of the webcam. Hand tracking runs in the browser, nothing to install.">
    <title>fingertune</title>
 </head>
 <body>
@@ -15,8 +15,16 @@
 <h1>fingertune</h1>
 
 <p>
-A rhythm game played by pinching your fingers, with webcam hand tracking in the browser.
+Recognising a hand is easy now; recognising when a gesture happened, within 60 milliseconds, on a consumer webcam, is not. fingertune is built around that problem: MediaPipe Hand Landmarker feeds a pipeline that smooths the landmarks, detects the pinch and timestamps it precisely enough to judge it against a musical beat. The rhythm game is the test bench that makes every error audible.
 </p>
+
+<h2>Features</h2>
+<ul>
+<li>Runs on-device: WebAssembly and GPU inside the tab, no frame or landmark leaves the machine.
+<li>One-Euro filter: a cursor that neither shivers when still nor lags when moving.
+<li>Hysteresis and cooldown state machine: one pinch is one click, no phantom hits.
+<li>Up to two hands; circles and sliders graded Perfect, Good or Miss, with an online board.
+</ul>
 
 <h2>Links</h2>
 <ul>

@@ -1,30 +1,101 @@
 {
   "user": "qthullie",
   "name": "Quentin Thulliez",
-  "email": "quentinthulliez.dev@gmail.com",
   "linkedin": "https://www.linkedin.com/in/quentin-thulliez-533212268",
   "intro": {
-    "en": "Quentin Thulliez, AI engineer: vision-language models, retrieval, local inference.",
-    "fr": "Quentin Thulliez, ingénieur IA : modèles vision-langage, recherche documentaire (RAG), inférence locale."
+    "en": "Quentin Thulliez, AI engineer. I build with vision-language models: retrieval, local inference, real-time computer vision in the browser, and the benchmarks to prove it works.",
+    "fr": "Quentin Thulliez, ingénieur IA. Je construis avec des modèles vision-langage : recherche documentaire, inférence locale, vision par ordinateur en temps réel dans le navigateur, et les benchmarks pour prouver que ça marche."
   },
   "hide": ["ongli-privacy"],
   "projects": {
     "whenframe": {
-      "en": "find a moment in your own videos by describing it. Runs on your CPU, nothing leaves the machine.",
-      "fr": "retrouver un moment dans ses vidéos en le décrivant. Tourne sur le CPU, rien ne sort de la machine."
+      "en": "find a moment in your own videos by describing it, or write a story and get the film. Runs on your CPU, nothing leaves the machine.",
+      "fr": "retrouver un moment dans ses vidéos en le décrivant, ou écrire une histoire et obtenir le film. Tourne sur le CPU, rien ne sort de la machine.",
+      "about": {
+        "en": "whenframe indexes your videos and photos, then finds the file and the exact seconds that match a sentence. Its search model combines two image encoders, Google's SigLIP 2 and Meta's Perception Encoder, and runs on an ordinary CPU: no GPU, nothing sent anywhere. From a few sentences it can cut a film, one shot per sentence, each at the right second.",
+        "fr": "whenframe indexe vos vidéos et vos photos, puis retrouve le fichier et les secondes exactes qui correspondent à une phrase. Son modèle de recherche combine deux encodeurs d'images, SigLIP 2 de Google et Perception Encoder de Meta, et tourne sur un CPU ordinaire : pas de GPU, rien n'est envoyé. À partir de quelques phrases, il monte un film, un plan par phrase, chacun à la bonne seconde."
+      },
+      "features": {
+        "en": [
+          "Finds the right video among 979 in its first five answers 51.1 % of the time (DiDeMo), twice the score of a model trained on that benchmark and run on a GPU",
+          "Search in English or French; French is translated on your computer",
+          "Command line: index a folder, search, cut a film from a story, or a supercut of every matching moment",
+          "Every result is published with its protocol, written before each test"
+        ],
+        "fr": [
+          "Retrouve la bonne vidéo parmi 979 dans ses cinq premières réponses 51,1 % du temps (DiDeMo), deux fois le score d'un modèle entraîné sur ce benchmark et exécuté sur GPU",
+          "Recherche en anglais ou en français ; le français est traduit sur votre ordinateur",
+          "En ligne de commande : indexer un dossier, chercher, monter un film à partir d'une histoire, ou un supercut de tous les moments correspondants",
+          "Chaque résultat est publié avec son protocole, écrit avant chaque test"
+        ]
+      }
     },
     "fingertune": {
-      "en": "a rhythm game played by pinching your fingers, with webcam hand tracking in the browser.",
-      "fr": "un jeu de rythme qui se joue en pinçant les doigts, avec suivi de la main par webcam dans le navigateur."
+      "en": "a rhythm game played by pinching your fingers in front of the webcam. Hand tracking runs in the browser, nothing to install.",
+      "fr": "un jeu de rythme qui se joue en pinçant les doigts devant la webcam. Le suivi de la main tourne dans le navigateur, rien à installer.",
+      "about": {
+        "en": "Recognising a hand is easy now; recognising when a gesture happened, within 60 milliseconds, on a consumer webcam, is not. fingertune is built around that problem: MediaPipe Hand Landmarker feeds a pipeline that smooths the landmarks, detects the pinch and timestamps it precisely enough to judge it against a musical beat. The rhythm game is the test bench that makes every error audible.",
+        "fr": "Reconnaître une main est facile aujourd'hui ; reconnaître quand un geste a eu lieu, à 60 millisecondes près, avec une webcam grand public, ne l'est pas. fingertune est construit autour de ce problème : MediaPipe Hand Landmarker alimente une chaîne qui lisse les points de la main, détecte le pincement et le date assez précisément pour le juger sur un temps musical. Le jeu de rythme est le banc d'essai qui rend chaque erreur audible."
+      },
+      "features": {
+        "en": [
+          "Runs on-device: WebAssembly and GPU inside the tab, no frame or landmark leaves the machine",
+          "One-Euro filter: a cursor that neither shivers when still nor lags when moving",
+          "Hysteresis and cooldown state machine: one pinch is one click, no phantom hits",
+          "Up to two hands; circles and sliders graded Perfect, Good or Miss, with an online board"
+        ],
+        "fr": [
+          "Tourne sur l'appareil : WebAssembly et GPU dans l'onglet, aucune image ni aucun point ne quitte la machine",
+          "Filtre One-Euro : un curseur qui ne tremble pas à l'arrêt et ne traîne pas en mouvement",
+          "Machine à états avec hystérésis et temps de garde : un pincement vaut un clic, sans faux déclenchement",
+          "Jusqu'à deux mains ; cercles et sliders notés Perfect, Good ou Miss, avec un classement en ligne"
+        ]
+      }
     },
     "Llamathon": {
-      "en": "benchmark any OpenAI-compatible LLM server (Ollama, vLLM, llama.cpp) with one command.",
-      "fr": "mesurer les performances de n'importe quel serveur LLM compatible OpenAI (Ollama, vLLM, llama.cpp) en une commande.",
+      "en": "benchmark any OpenAI-compatible LLM server (Ollama, vLLM, llama.cpp) with one command, and get a self-contained HTML report.",
+      "fr": "mesurer les performances de n'importe quel serveur LLM compatible OpenAI (Ollama, vLLM, llama.cpp) en une commande, avec un rapport HTML autonome.",
+      "about": {
+        "en": "Llamathon puts an LLM server through a marathon. It finds the installed models, sizes the workload from a real prompt and its answer, runs llama-benchy against the endpoint and turns the results into charts and a report. It is built to be dropped onto a server and run unattended.",
+        "fr": "Llamathon fait courir un marathon à un serveur LLM. Il trouve les modèles installés, dimensionne la charge à partir d'un vrai prompt et de sa réponse, lance llama-benchy contre le serveur et transforme les résultats en graphiques et en rapport. Il est fait pour être posé sur un serveur et tourner sans surveillance."
+      },
+      "features": {
+        "en": [
+          "Model auto-detection: Ollama, any OpenAI-compatible endpoint, or local .gguf files",
+          "Realistic workload: token counts measured with the model's own tokenizer, not arbitrary defaults",
+          "Latency percentiles per concurrency level, model comparison and Pareto chart in a single report.html",
+          "Installable from PyPI"
+        ],
+        "fr": [
+          "Détection automatique des modèles : Ollama, tout serveur compatible OpenAI, ou des fichiers .gguf locaux",
+          "Charge réaliste : nombre de tokens mesuré avec le tokenizer du modèle, pas avec des valeurs par défaut",
+          "Percentiles de latence par niveau de concurrence, comparaison de modèles et courbe de Pareto dans un seul report.html",
+          "Installable depuis PyPI"
+        ]
+      },
       "links": [{ "label": "PyPI", "url": "https://pypi.org/project/llamathon/" }]
     },
     "vaillant-rag": {
-      "en": "retrieval-augmented generation over local documents: hybrid search, FAISS, re-ranking, FastAPI.",
-      "fr": "génération augmentée par recherche (RAG) sur des documents locaux : recherche hybride, FAISS, re-ranking, FastAPI."
+      "en": "retrieval-augmented generation over your local documents, with any OpenAI-compatible LLM. Fully offline with a local model.",
+      "fr": "génération augmentée par recherche (RAG) sur vos documents locaux, avec n'importe quel LLM compatible OpenAI. Entièrement hors ligne avec un modèle local.",
+      "about": {
+        "en": "Point vaillant-rag at a folder of documents, build a local index and ask questions answered strictly from their content. It is a small, readable pipeline that works with any endpoint speaking the OpenAI chat API: Ollama, LM Studio, vLLM, llama.cpp, OpenAI, Mistral. It is named after Vaillant, the pigeon that carried the last message out of Fort Vaux at Verdun in 1916.",
+        "fr": "On donne à vaillant-rag un dossier de documents, il construit un index local et répond aux questions uniquement à partir de leur contenu. C'est une chaîne courte et lisible qui fonctionne avec tout serveur parlant l'API chat d'OpenAI : Ollama, LM Studio, vLLM, llama.cpp, OpenAI, Mistral. Son nom vient de Vaillant, le pigeon qui a porté le dernier message hors du fort de Vaux, à Verdun, en 1916."
+      },
+      "features": {
+        "en": [
+          "Reads PDF, Word, Excel, Markdown, HTML and plain text",
+          "Hybrid search: dense embeddings and BM25 fused with reciprocal rank fusion, optional cross-encoder re-ranking",
+          "FAISS backend for large collections; incremental sync re-embeds only the documents that changed",
+          "Streaming answers in the command line and over a FastAPI web service"
+        ],
+        "fr": [
+          "Lit le PDF, Word, Excel, Markdown, HTML et le texte brut",
+          "Recherche hybride : embeddings denses et BM25 fusionnés par reciprocal rank fusion, re-ranking optionnel par cross-encoder",
+          "Moteur FAISS pour les grandes collections ; la synchronisation incrémentale ne recalcule que les documents modifiés",
+          "Réponses en streaming en ligne de commande et via un service web FastAPI"
+        ]
+      }
     }
   },
   "extra": [
@@ -32,8 +103,8 @@
       "name": "Kilomètre Zéro",
       "url": "https://www.kilometre-zero-jeu.fr/",
       "created": "2026-08-04",
-      "en": "a screen-free observation card game for car journeys.",
-      "fr": "un jeu de cartes d'observation sans écran pour les trajets en voiture."
+      "en": "a screen-free observation card game for car journeys. Players score by spotting what is on their cards outside the window; two to four players, from age six, as a Print & Play file.",
+      "fr": "un jeu de cartes d'observation sans écran pour les trajets en voiture. On marque des points en repérant dehors ce qui est sur ses cartes ; de deux à quatre joueurs, dès six ans, en Print & Play."
     }
   ]
 }

@@ -4,7 +4,7 @@
    <meta charset="utf-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
-   <meta name="description" content="Benchmark any OpenAI-compatible LLM server (Ollama, vLLM, llama.cpp) with one command.">
+   <meta name="description" content="Benchmark any OpenAI-compatible LLM server (Ollama, vLLM, llama.cpp) with one command, and get a self-contained HTML report.">
    <title>Llamathon</title>
 </head>
 <body>
@@ -15,8 +15,16 @@
 <h1>Llamathon</h1>
 
 <p>
-Benchmark any OpenAI-compatible LLM server (Ollama, vLLM, llama.cpp) with one command.
+Llamathon puts an LLM server through a marathon. It finds the installed models, sizes the workload from a real prompt and its answer, runs llama-benchy against the endpoint and turns the results into charts and a report. It is built to be dropped onto a server and run unattended.
 </p>
+
+<h2>Features</h2>
+<ul>
+<li>Model auto-detection: Ollama, any OpenAI-compatible endpoint, or local .gguf files.
+<li>Realistic workload: token counts measured with the model's own tokenizer, not arbitrary defaults.
+<li>Latency percentiles per concurrency level, model comparison and Pareto chart in a single report.html.
+<li>Installable from PyPI.
+</ul>
 
 <h2>Links</h2>
 <ul>

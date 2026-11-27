@@ -48,6 +48,7 @@ class Words:
     name: str  # the language, written in itself, for the switch link
     colon: str  # French sets a space before ":"
     title: str
+    features: str
     links: str
     source: str
     demo: str
@@ -57,7 +58,6 @@ class Words:
     changed: str
     updated: str
     contact: str
-    email: str
     months: tuple[str, ...]
     date_format: str
 
@@ -71,6 +71,7 @@ EN: Final = Words(
     name="English",
     colon=":",
     title="{name}'s Home Page",
+    features="Features",
     links="Links",
     source="Source code",
     demo="Demo",
@@ -80,7 +81,6 @@ EN: Final = Words(
     changed="Last change",
     updated="last update",
     contact="Contact",
-    email="email",
     months=("January", "February", "March", "April", "May", "June", "July",
             "August", "September", "October", "November", "December"),
     date_format="{month} {day}, {year}",
@@ -91,6 +91,7 @@ FR: Final = Words(
     name="Français",
     colon=" :",
     title="Page personnelle de {name}",
+    features="Fonctionnalités",
     links="Liens",
     source="Code source",
     demo="Démo",
@@ -100,7 +101,6 @@ FR: Final = Words(
     changed="Dernière modification",
     updated="dernière mise à jour",
     contact="Contact",
-    email="e-mail",
     months=("janvier", "février", "mars", "avril", "mai", "juin", "juillet",
             "août", "septembre", "octobre", "novembre", "décembre"),
     date_format="{day} {month} {year}",
@@ -125,15 +125,26 @@ class Extra:
 
 
 @dataclass(frozen=True, slots=True)
+class Settings:
+    """What site.json adds to a repository. Text is keyed by language, any of which may be absent."""
+
+    blurb: Mapping[str, str]
+    about: Mapping[str, str]
+    features: Mapping[str, tuple[str, ...]]
+    links: tuple[Link, ...]
+
+
+NO_SETTINGS: Final = Settings(blurb={}, about={}, features={}, links=())
+
+
+@dataclass(frozen=True, slots=True)
 class Config:
     user: str
     name: str
-    email: str
     linkedin: str
     intro: Mapping[str, str]
     hide: frozenset[str]
-    blurbs: Mapping[str, Mapping[str, str]]
-    links: Mapping[str, tuple[Link, ...]]
+    projects: Mapping[str, Settings]
     extras: tuple[Extra, ...]
 
     @property
@@ -157,6 +168,8 @@ class Repo:
 class Project:
     repo: Repo
     blurb: Mapping[str, str]
+    about: Mapping[str, str]  # "" where site.json has no paragraph: the page shows the blurb
+    features: Mapping[str, tuple[str, ...]]
     links: tuple[Link, ...]
     sections: tuple[Link, ...] | None  # README <h2>s; None when there is no README
     docs: tuple[Link, ...]
@@ -221,17 +234,37 @@ def _all_languages(obj: Mapping[str, object], what: str) -> dict[str, str]:
     return {lang: _sentence(text) for lang, text in texts.items()}
 
 
-def load_config(path: Path) -> Config:
-    raw = _obj(json.loads(path.read_text(encoding="utf-8")), path.name)
-    blurbs = {}
-    links = {}
-    for name, value in _obj(raw.get("projects", {}), "projects").items():
-        entry = _obj(value, name)
-        blurbs[name] = _texts(entry)
-        links[name] = tuple(
+def _strings(value: object, what: str) -> tuple[str, ...]:
+    items = _list(value, what)
+    if not all(isinstance(item, str) for item in items):
+        raise ValueError(f"{what}: expected a list of strings, got {items!r}")
+    return tuple(str(item) for item in items)
+
+
+def _settings(entry: Mapping[str, object], name: str) -> Settings:
+    about = _obj(entry.get("about", {}), f"{name} about")
+    features = _obj(entry.get("features", {}), f"{name} features")
+    return Settings(
+        blurb=_texts(entry),
+        about=_texts(about),
+        features={
+            w.lang: tuple(_sentence(item) for item in _strings(features[w.lang], f"{name} features"))
+            for w in LANGUAGES
+            if w.lang in features
+        },
+        links=tuple(
             Link(_str(link, "label"), _web(_str(link, "url"), f"{name} link"))
             for link in (_obj(item, f"{name} link") for item in _list(entry.get("links", []), f"{name} links"))
-        )
+        ),
+    )
+
+
+def load_config(path: Path) -> Config:
+    raw = _obj(json.loads(path.read_text(encoding="utf-8")), path.name)
+    projects = {
+        name: _settings(_obj(value, name), name)
+        for name, value in _obj(raw.get("projects", {}), "projects").items()
+    }
     extras = tuple(
         Extra(
             name=_str(extra, "name"),
@@ -241,18 +274,13 @@ def load_config(path: Path) -> Config:
         )
         for extra in (_obj(item, "extra") for item in _list(raw.get("extra", []), "extra"))
     )
-    hide = _list(raw.get("hide", []), "hide")
-    if not all(isinstance(name, str) for name in hide):
-        raise ValueError(f"hide: expected repository names, got {hide!r}")
     return Config(
         user=_str(raw, "user"),
         name=_str(raw, "name"),
-        email=_str(raw, "email"),
         linkedin=_web(_str(raw, "linkedin"), "linkedin"),
         intro=_all_languages(_obj(raw["intro"], "intro"), "intro"),
-        hide=frozenset(str(name) for name in hide),
-        blurbs=blurbs,
-        links=links,
+        hide=frozenset(_strings(raw.get("hide", []), "hide")),
+        projects=projects,
         extras=extras,
     )
 
@@ -422,12 +450,15 @@ def doc_files(cfg: Config, repo: Repo) -> tuple[Link, ...]:
 
 
 def build_project(cfg: Config, repo: Repo) -> Project:
-    texts = cfg.blurbs.get(repo.name, {})
+    settings = cfg.projects.get(repo.name, NO_SETTINGS)
     return Project(
         repo=repo,
-        # A language site.json does not cover shows the GitHub description.
-        blurb={w.lang: _sentence(texts.get(w.lang, repo.description)) for w in LANGUAGES},
-        links=cfg.links.get(repo.name, ()),
+        # A language site.json does not cover shows the GitHub description,
+        # and the English paragraph and features when there are some.
+        blurb={w.lang: _sentence(settings.blurb.get(w.lang, repo.description)) for w in LANGUAGES},
+        about={w.lang: _sentence(settings.about.get(w.lang, settings.about.get("en", ""))) for w in LANGUAGES},
+        features={w.lang: settings.features.get(w.lang, settings.features.get("en", ())) for w in LANGUAGES},
+        links=settings.links,
         sections=readme_sections(cfg, repo),
         docs=doc_files(cfg, repo),
     )
@@ -509,11 +540,7 @@ def home_page(cfg: Config, words: Words, projects: list[Project]) -> str:
         [project.repo.pushed for project in projects] + [extra.created for extra in cfg.extras],
         default=date.today(),
     )
-    contact = " - ".join([
-        _a(f"mailto:{cfg.email}", words.email),
-        _a(cfg.linkedin, "LinkedIn"),
-        _a(f"https://github.com/{cfg.user}", "GitHub"),
-    ])
+    contact = f"{_a(cfg.linkedin, 'LinkedIn')} - {_a(f'https://github.com/{cfg.user}', 'GitHub')}"
     body += [
         f"<hr>{words.contact}{words.colon} {contact}",
         "<hr>",
@@ -527,11 +554,15 @@ def project_page(cfg: Config, words: Words, project: Project) -> str:
     page = f"{words.prefix}projects/{repo.name}.html"
     other = _other(words)
     blurb = project.blurb[words.lang]
+    intro = project.about[words.lang] or _capitalized(blurb)
+    features = project.features[words.lang]
 
     body = _switch(page, f"{other.prefix}projects/{repo.name}.html", other)
     body += [f"<h1>{_text(repo.name)}</h1>", ""]
-    if blurb:
-        body += ["<p>", _text(_capitalized(blurb)), "</p>", ""]
+    if intro:
+        body += ["<p>", _text(intro), "</p>", ""]
+    if features:
+        body += [f"<h2>{words.features}</h2>", "<ul>", *(f"<li>{_text(item)}" for item in features), "</ul>", ""]
 
     links = [Link(words.source, repo.url)]
     if repo.homepage is not None:

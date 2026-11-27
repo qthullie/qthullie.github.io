@@ -4,7 +4,7 @@
    <meta charset="utf-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
-   <meta name="description" content="Génération augmentée par recherche (RAG) sur des documents locaux : recherche hybride, FAISS, re-ranking, FastAPI.">
+   <meta name="description" content="Génération augmentée par recherche (RAG) sur vos documents locaux, avec n'importe quel LLM compatible OpenAI. Entièrement hors ligne avec un modèle local.">
    <title>vaillant-rag</title>
 </head>
 <body>
@@ -15,8 +15,16 @@
 <h1>vaillant-rag</h1>
 
 <p>
-Génération augmentée par recherche (RAG) sur des documents locaux : recherche hybride, FAISS, re-ranking, FastAPI.
+On donne à vaillant-rag un dossier de documents, il construit un index local et répond aux questions uniquement à partir de leur contenu. C'est une chaîne courte et lisible qui fonctionne avec tout serveur parlant l'API chat d'OpenAI : Ollama, LM Studio, vLLM, llama.cpp, OpenAI, Mistral. Son nom vient de Vaillant, le pigeon qui a porté le dernier message hors du fort de Vaux, à Verdun, en 1916.
 </p>
+
+<h2>Fonctionnalités</h2>
+<ul>
+<li>Lit le PDF, Word, Excel, Markdown, HTML et le texte brut.
+<li>Recherche hybride : embeddings denses et BM25 fusionnés par reciprocal rank fusion, re-ranking optionnel par cross-encoder.
+<li>Moteur FAISS pour les grandes collections ; la synchronisation incrémentale ne recalcule que les documents modifiés.
+<li>Réponses en streaming en ligne de commande et via un service web FastAPI.
+</ul>
 
 <h2>Liens</h2>
 <ul>

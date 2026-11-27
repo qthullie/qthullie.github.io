@@ -4,7 +4,7 @@
    <meta charset="utf-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
-   <meta name="description" content="Retrouver un moment dans ses vidéos en le décrivant. Tourne sur le CPU, rien ne sort de la machine.">
+   <meta name="description" content="Retrouver un moment dans ses vidéos en le décrivant, ou écrire une histoire et obtenir le film. Tourne sur le CPU, rien ne sort de la machine.">
    <title>whenframe</title>
 </head>
 <body>
@@ -15,8 +15,16 @@
 <h1>whenframe</h1>
 
 <p>
-Retrouver un moment dans ses vidéos en le décrivant. Tourne sur le CPU, rien ne sort de la machine.
+whenframe indexe vos vidéos et vos photos, puis retrouve le fichier et les secondes exactes qui correspondent à une phrase. Son modèle de recherche combine deux encodeurs d'images, SigLIP 2 de Google et Perception Encoder de Meta, et tourne sur un CPU ordinaire : pas de GPU, rien n'est envoyé. À partir de quelques phrases, il monte un film, un plan par phrase, chacun à la bonne seconde.
 </p>
+
+<h2>Fonctionnalités</h2>
+<ul>
+<li>Retrouve la bonne vidéo parmi 979 dans ses cinq premières réponses 51,1 % du temps (DiDeMo), deux fois le score d'un modèle entraîné sur ce benchmark et exécuté sur GPU.
+<li>Recherche en anglais ou en français ; le français est traduit sur votre ordinateur.
+<li>En ligne de commande : indexer un dossier, chercher, monter un film à partir d'une histoire, ou un supercut de tous les moments correspondants.
+<li>Chaque résultat est publié avec son protocole, écrit avant chaque test.
+</ul>
 
 <h2>Liens</h2>
 <ul>

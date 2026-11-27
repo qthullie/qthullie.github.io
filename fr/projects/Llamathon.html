@@ -4,7 +4,7 @@
    <meta charset="utf-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
-   <meta name="description" content="Mesurer les performances de n'importe quel serveur LLM compatible OpenAI (Ollama, vLLM, llama.cpp) en une commande.">
+   <meta name="description" content="Mesurer les performances de n'importe quel serveur LLM compatible OpenAI (Ollama, vLLM, llama.cpp) en une commande, avec un rapport HTML autonome.">
    <title>Llamathon</title>
 </head>
 <body>
@@ -15,8 +15,16 @@
 <h1>Llamathon</h1>
 
 <p>
-Mesurer les performances de n'importe quel serveur LLM compatible OpenAI (Ollama, vLLM, llama.cpp) en une commande.
+Llamathon fait courir un marathon à un serveur LLM. Il trouve les modèles installés, dimensionne la charge à partir d'un vrai prompt et de sa réponse, lance llama-benchy contre le serveur et transforme les résultats en graphiques et en rapport. Il est fait pour être posé sur un serveur et tourner sans surveillance.
 </p>
+
+<h2>Fonctionnalités</h2>
+<ul>
+<li>Détection automatique des modèles : Ollama, tout serveur compatible OpenAI, ou des fichiers .gguf locaux.
+<li>Charge réaliste : nombre de tokens mesuré avec le tokenizer du modèle, pas avec des valeurs par défaut.
+<li>Percentiles de latence par niveau de concurrence, comparaison de modèles et courbe de Pareto dans un seul report.html.
+<li>Installable depuis PyPI.
+</ul>
 
 <h2>Liens</h2>
 <ul>
